@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "name": "api-contract-compatibility-audit",
+  "title": "API Contract Compatibility Audit",
+  "summary": "Compare normalized API contracts for removed operations, newly required inputs, incompatible parameter types and removed success responses.",
+  "collection": "UnlimitedBD Labs",
+  "attribution": "Created and owned by Shoukhin.",
+  "license": "MIT",
+  "language": "Python",
+  "runtime": "Python 3.10+",
+  "dependencies": "Python standard library",
+  "interface": {
+    "kind": "cli",
+    "example": "python tool.py input.json",
+    "inputs": "Baseline and candidate operation arrays with exact path templates, HTTP method, normalized parameters (name, location, type, required) and success HTTP status codes.",
+    "outputs": "Deterministic potential breaking-change findings and counts; exit status for the compatibility gate.",
+    "documentation": "README.md",
+    "limitations": "Conservative normalized contract comparison, not a full OpenAPI parser or semantic compatibility proof. Does not infer renamed operations, request bodies beyond declared parameters, response payload schemas, authentication, server behavior or type widening."
+  },
+  "source_files": [
+    "tool.py"
+  ],
+  "test_files": [
+    "test_tool.py"
+  ],
+  "test_command": "python -m unittest -v",
+  "topics": [
+    "api",
+    "compatibility",
+    "contract-testing",
+    "release-engineering",
+    "devops",
+    "python",
+    "unlimitedbd-labs",
+    "automation",
+    "open-source",
+    "offline-tools"
+  ],
+  "hashtags": [
+    "#Api",
+    "#Compatibility",
+    "#ContractTesting",
+    "#ReleaseEngineering",
+    "#Devops",
+    "#Python",
+    "#UnlimitedbdLabs",
+    "#Automation",
+    "#OpenSource",
+    "#OfflineTools"
+  ],
+  "discovery_text": "Compare normalized API contracts for removed operations, newly required inputs, incompatible parameter types and removed success responses. Inputs: Baseline and candidate operation arrays with exact path templates, HTTP method, normalized parameters (name, location, type, required) and success HTTP status codes. Outputs: Deterministic potential breaking-change findings and counts; exit status for the compatibility gate. Limits: Conservative normalized contract comparison, not a full OpenAPI parser or semantic compatibility proof. Does not infer renamed operations, request bodies beyond declared parameters, response payload schemas, authentication, server behavior or type widening.",
+  "docs": {
+    "readme": "README.md",
+    "llms": "llms.txt"
+  },
+  "metadata_format": "UnlimitedBD Labs custom discovery metadata; not an execution authorization or standardized tool schema"
+}

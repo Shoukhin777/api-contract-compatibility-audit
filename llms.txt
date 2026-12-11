@@ -1,0 +1,21 @@
+# API Contract Compatibility Audit
+
+> Compare normalized API contracts for removed operations, newly required inputs, incompatible parameter types and removed success responses.
+
+Created and owned by Shoukhin. MIT. Python 3.10+.
+
+## Documentation
+- [README](README.md): Usage, synthetic example and limits.
+- [Metadata](project-metadata.json): Structured discovery.
+- [License](LICENSE): MIT terms.
+
+## Source and tests
+- [Implementation](tool.py)
+- [Unit tests](test_tool.py)
+
+## Automation
+- Input: Baseline and candidate operation arrays with exact path templates, HTTP method, normalized parameters (name, location, type, required) and success HTTP status codes.
+- Output: Deterministic potential breaking-change findings and counts; exit status for the compatibility gate.
+- Example: python tool.py input.json
+- Test: python -m unittest -v
+- Limits: Conservative normalized contract comparison, not a full OpenAPI parser or semantic compatibility proof. Does not infer renamed operations, request bodies beyond declared parameters, response payload schemas, authentication, server behavior or type widening.
